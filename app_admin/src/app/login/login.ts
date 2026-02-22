@@ -31,10 +31,8 @@ export class Login {
 
   public onLoginSubmit(): void {
     this.formError = '';
-    if (!this.credentials.email || !this.credentials.password ||
-        !this.credentials.name) {
+    if (!this.credentials.email || !this.credentials.password || !this.credentials.name){
       this.formError = 'All fields are required, please try again';
-      this.router.navigateByUrl('#'); // Return to login page
     } else {
       this.doLogin();
     }
@@ -49,18 +47,22 @@ export class Login {
 // console.log(this.credentials);
   this.authenticationService.login(newUser,
     this.credentials.password);
-  if(this.authenticationService.isLoggedIn())
-  {
-// console.log('Router::Direct');
-    this.router.navigate(['']);
-  } else {
-    var timer = setTimeout(() => {
-    if(this.authenticationService.isLoggedIn())
-  {
-// console.log('Router::Pause');
-  this.router.navigate(['']);
-    }},3000);
-  }
-}
+  
+    const checkInterval = setInterval(() => {
+    if (this.authenticationService.isLoggedIn()) {
+      console.log('Login successful');
+      clearInterval(checkInterval); 
+      this.router.navigate(['']);    
+    }
+  }, 200);
 
+  
+// console.log('Router::Direct');
+  setTimeout(() => {
+    clearInterval(checkInterval);
+    if (!this.authenticationService.isLoggedIn()) {
+      this.formError = 'Failed login';
+    }
+  }, 5000);
+  }
 }

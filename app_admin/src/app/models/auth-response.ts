@@ -1,5 +1,5 @@
 export class AuthResponse {
-    token: String;
+    token: string;
 
     constructor() {
         this.token = '';

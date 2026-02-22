@@ -8,7 +8,7 @@ import { TripData } from '../services/trip-data';
 
 import { Router } from '@angular/router';
 
-
+import { Authentication } from '../services/authentication';
 
 @Component({
   selector: 'app-trip-listing',
@@ -24,6 +24,7 @@ export class TripListing implements OnInit {
   message: string = '';
 
   constructor(private tripDataService: TripData,
+    public authService: Authentication,
     private router: Router
   ) {
     console.log('trip-listing constructor');

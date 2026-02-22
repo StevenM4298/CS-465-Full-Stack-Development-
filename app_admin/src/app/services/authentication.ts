@@ -3,6 +3,8 @@ import { BROWSER_STORAGE } from '../storage';
 import { User } from '../models/user';
 import { AuthResponse } from '../models/auth-response';
 import { TripData } from '../services/trip-data';
+import { Router } from '@angular/router';
+
 
 @Injectable({
   providedIn: 'root',
@@ -14,7 +16,8 @@ export class Authentication {
   // Setup our storage and service access
 constructor(
  @Inject(BROWSER_STORAGE) private storage: Storage,
- private tripData: TripData
+ private tripData: TripData,
+ private router: Router
 ) { }
 // Variable to handle Authentication Responses
 authResp: AuthResponse = new AuthResponse();
@@ -81,6 +84,9 @@ public login(user: User, passwd: string) : void {
           console.log(value);
           this.authResp = value;
           this.saveToken(value.token);
+
+          this.router.navigateByUrl('/');
+
         }
       },
       error: (error: any) => {

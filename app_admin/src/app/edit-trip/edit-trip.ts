@@ -16,7 +16,7 @@ import { Trip } from '../models/trip';
 
 
 
-export class EditTripComponent implements OnInit {
+export class EditTrip implements OnInit {
 
   public editForm! : FormGroup;
   trip! : Trip;

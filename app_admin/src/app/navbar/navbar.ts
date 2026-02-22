@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Authentication } from '../services/authentication';
 import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-navbar',
@@ -15,7 +16,8 @@ import { RouterModule } from '@angular/router';
 
 export class Navbar implements OnInit{
   constructor(
-    private authenticationService: Authentication
+    private authenticationService: Authentication,
+    private router: Router
   ) { }
   ngOnInit() { }
   public isLoggedIn(): boolean {

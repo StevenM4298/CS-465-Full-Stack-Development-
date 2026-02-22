@@ -1,9 +1,11 @@
 export class User {
-    email: String;
-    name: String;
+    name: string;
+    email: string;
+   
 
     constructor() {
-        this.email = '';
         this.name = '';
+        this.email = '';
+        
     }
 }

@@ -18,7 +18,7 @@ export class TripData {
     private http: HttpClient,
   @Inject(BROWSER_STORAGE) private storage: Storage) {}
   url = 'http://localhost:3000/api/trips';
-  baseUrl = 'http://localhost:3000/api/trips';
+  baseUrl = 'http://localhost:3000/api';
   
 
   getTrips() : Observable<Trip[]> {
@@ -53,7 +53,7 @@ handleAuthAPICall(endpoint: string, user: User, passwd: string) :
 Observable<AuthResponse> {
 // console.log('Inside TripDataService::handleAuthAPICall');
 let formData = {
-name: user.name,
+
 email: user.email,
 password: passwd
 };
